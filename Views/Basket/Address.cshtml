@@ -1,0 +1,71 @@
+﻿@*
+    For more information on enabling MVC for empty projects, visit https://go.microsoft.com/fwlink/?LinkID=397860
+*@
+@{
+}
+
+<!DOCTYPE html>
+
+<head>
+    <link href='https://fonts.googleapis.com/css?family=Prompt' rel='stylesheet'>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap/dist/css/bootstrap.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr/dist/flatpickr.min.css">
+    <link rel="stylesheet" type="text/css" href="site.css">
+</head>
+
+    <style>
+
+        .address-header {
+            text-align: left;
+            margin-top: 50px;
+            margin-bottom: 20px;
+        }
+
+        .data-column {
+            display: flex;
+            align-items: center;
+        }
+
+        .data-element {
+            flex: 1;
+            margin-right: 10px;
+        }
+
+        .data-element p {
+             margin: 0;
+        }
+
+        .add-address-btn {
+            margin-top: 10px;
+        }
+    </style>
+
+<body>
+        <h2 class="my-4">ที่อยู่</h2>
+        <div class="row text-start py-3 mx-4 border-top border-bottom w-100">
+            <div class="col">ชื่อ-นามสกุล</div>
+            <div class="col">ที่อยู่</div>
+            <div class="col">รหัสไปรษณีย์</div>
+            <div class="col">เบอร์โทรศัพท์</div>
+            <div class="col-4 col-sm-1"></div>
+            <div class="col-4 col-sm-1"></div>
+        </div>
+        <div class="row text-start my-3 mx-4 mb-4 w-100">
+            <div class="col">xxxxxxxxx</div>
+            <div class="col">xxxxxxxxx</div>
+            <div class="col">xxxxxxxxx</div>
+            <div class="col">xxxxxxxxx</div>
+            <div class="col-4 col-sm-1 mt-sm-0 mt-3 ">
+                <a href="#" class="text-secondary">แก้ไข</a>
+            </div>
+            <div class="col-4 col-sm-1 mt-sm-0 mt-3 ">
+                <a href="#" class="text-secondary">ลบ</a>
+            </div>
+
+        </div>
+        <div class="d-flex justify-content-end me-5 me-sm-0">
+            <button class="btn btn-success rounded-pill py-2 px-4">+ เพิ่มที่อยู่ใหม่</button>
+        </div>
+        <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+        <script src="https://cdn.jsdelivr.net/npm/bootstrap/dist/js/bootstrap.min.js"></script>
+</body>

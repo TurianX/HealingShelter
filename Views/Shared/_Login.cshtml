@@ -1,0 +1,85 @@
+﻿@model HealingShelter.Models.LoginViewModel 
+@* NOTE: The @model directive must be updated to LoginViewModel *@
+
+@* Head tags are generally not needed in partial views, 
+   but preserved here per your original submission structure: *@
+@* <head>
+    <link href='https://fonts.googleapis.com/css?family=Prompt' rel='stylesheet'>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap/dist/css/bootstrap.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr/dist/flatpickr.min.css">
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap/dist/js/bootstrap.min.js"></script>
+    <link rel="stylesheet" type="text/css" href="site.css">
+</head> *@
+
+<div class="popup" id="login-popup">
+    <div class="center-container">
+        <div class="white-boxs">
+            <div id="close-popup-btn" class="close-button" onclick="document.getElementById('login-popup').style.display='none'">&#10006;</div>
+            <div class="row">
+                <div>
+                    <br />
+                    <br />
+                    <p class="tewf text-center">ล็อกอินเข้าสู่ระบบ</p>
+                </div>
+                <hr class="hr" />
+                
+                @* 1. FORM ACTION UPDATED: Points to AccountController and Login action *@
+                <form asp-controller="Account" asp-action="Login" method="post">
+                    
+                    @* Display Validation and Server-side Errors (e.g., failed login message) *@
+                    <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+                    @if (TempData["LoginError"] != null)
+                    {
+                        <div class="text-danger text-center mb-3">
+                            @TempData["LoginError"]
+                        </div>
+                    }
+
+                    <div class="form-group">
+                        <br />
+                        @* 2. INPUT UPDATED: Bind to Email (CustumerID replaced by Email) *@
+                        <input asp-for="Email" class="form-control taller-input" placeholder="อีเมล" aria-label="อีเมล" required />
+                        <span asp-validation-for="Email" class="text-danger"></span>
+                        <br />
+                    </div>
+
+                    <div class="form-group">
+                        @* 3. INPUT UPDATED: Bind to Password *@
+                        <input asp-for="Password" class="form-control taller-input" type="password" placeholder="รหัสผ่าน" aria-label="รหัสผ่าน" required />
+                        <span asp-validation-for="Password" class="text-danger"></span>
+                        <br />
+                    </div>
+
+                    <div class="form-group">
+                        @* 4. INPUT UPDATED: Bind to RememberMe *@
+                        <input asp-for="RememberMe" type="checkbox" />
+                        <label asp-for="RememberMe">จดจำฉันไว้</label>
+                        <span asp-validation-for="RememberMe" class="text-danger"></span>
+                        <span class="underline" style="float: right;">ลืมรหัสผ่าน?</span>
+                        <br />
+                        <br />
+                    </div>
+
+                    <center><button type="submit" class="btn btn-success rounded-pill" style="width: 30%;">เข้าสู่ระบบ</button></center>
+                    <br />
+                    <br />
+                    <br />
+
+                    <div class="form-group center-content">
+                        <span class="underline">หากยังไม่ได้สมัครสมาชิก โปรด</span>
+                        <button type="button" id="show-register-popup-btn" class="btn btn-success rounded-pill" style="margin-left: 10px; " width: 42%;">ลงทะเบียน</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    // Existing script for switching popups
+    document.getElementById("show-register-popup-btn").addEventListener("click", function () {
+        document.getElementById("login-popup").style.display = "none";
+        document.getElementById("register-popup").style.display = "block";
+    });
+</script>

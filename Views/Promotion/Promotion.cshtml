@@ -1,0 +1,162 @@
+﻿@model HealingShelter.ViewModels.PromotionViewModel
+@{
+    ViewData["Title"] = "Promotion & Events";
+}
+
+<body>
+    <div class="container mx-auto mt-3 mb-5">
+        <div id="carouselExampleIndicatorsPromotionBanner" class="Banner carousel slide">
+            <div class="Banner carousel-inner">
+                <div class="Banner carousel-item active">
+                    <img src="https://i.pinimg.com/564x/fa/58/fd/fa58fd188dd7b50c155246339ac292cc.jpg"
+                        class="w-100 h-100">
+                </div>
+                <div class="Banner carousel-item ">
+                    <img src="https://i.pinimg.com/564x/27/56/c4/2756c4874780457ea5ed98232725c4c7.jpg"
+                        class="w-100 h-100">
+                </div>
+                <button class="Banner carousel-control-prev" type="button"
+                    data-bs-target="#carouselExampleIndicatorsPromotionBanner" data-bs-slide="prev">
+                    <span class="Banner carousel-control-prev-icon" aria-hidden="true"></span>
+                </button>
+                <button class="Banner carousel-control-next" type="button"
+                    data-bs-target="#carouselExampleIndicatorsPromotionBanner" data-bs-slide="next">
+                    <span class="Banner carousel-control-next-icon" aria-hidden="true"></span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <div class="container-fluid my-5">
+        <h5 class="my-3 mx-3">โปรโมชั่น</h5>
+        <hr class="hr" />
+        <div class="container-fluid mx-auto my-2 mx-4">
+            <div class="row">
+                @* Add .Promotions before .Where *@
+                @foreach (var item in Model.Promotions.Where(x => x.Category ==
+                HealingShelter.Models.PromotionCategory.Promotion))
+                {
+                    <div class="col-lg-3 col-sm-12 mx-1 mx-auto mb-3">
+                        <div class="container-fluid">
+                            <div class="row">
+                                <div class="col mb-sm-3">
+                                    <img src="@item.ImageUrl" style="width:150px; height:150px; object-fit: cover;">
+                                </div>
+                                <div class="col">
+                                    <div class="fw-bold text-truncate">@item.Title</div>
+                                    <div class="small">วันที่ @item.DateDisplay</div>
+                                    <br><br><br>
+                                    <div class="text-end">
+                                        <a asp-controller="Promotion" asp-action="Detail" asp-route-id="@item.Id"
+                                        class="link-secondary">
+                                            อ่านต่อ
+                                            <span>
+                                                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16"
+                                                fill="currentColor" class="bi bi-arrow-right" viewBox="0 0 16 16">
+                                                    <path fill-rule="evenodd"
+                                                    d="M1 8a.5.5 0 0 1 .5-.5h11.793l-3.147-3.146a.5.5 0 0 1 .708-.708l4 4a.5.5 0 0 1 0 .708l-4 4a.5.5 0 0 1-.708-.708L13.293 8.5H1.5A.5.5 0 0 1 1 8z" />
+                                                </svg>
+                                            </span>
+                                        </a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                }
+            </div>
+        </div>
+    </div>
+
+    <div class="container-fluid my-5">
+        <h5 class="my-3 mx-3">หนังสือมาใหม่</h5>
+        <hr class="hr" />
+        <div class="container-fluid mx-auto my-2 mx-4">
+            <div class="row">
+                @if (Model.NewArrivalBooks.Any())
+                {
+                    foreach (var book in Model.NewArrivalBooks)
+                    {
+                        <div class="col-lg-3 col-sm-12 mx-1 mx-auto mb-3">
+                            <div class="container-fluid">
+                                <div class="row">
+                                    <div class="col mb-sm-3">
+                                        <a asp-controller="Main" asp-action="BookDetail" asp-route-id="@book.Id">
+                                            <img src="@book.CoverImageUrl"
+                                        style="width:150px; height:200px; object-fit: cover; border-radius: 5px;"
+                                        class="shadow-sm">
+                                        </a>
+                                    </div>
+                                    <div class="col">
+                                        <div class="fw-bold text-truncate" title="@book.Title">@book.Title</div>
+                                        <div class="small text-muted">@book.Author</div>
+                                        <div class="text-success fw-bold">@book.SalePrice.ToString("N0").-</div>
+                                        <br>
+                                        <div class="text-end">
+                                            <a asp-controller="Main" asp-action="BookDetail" asp-route-id="@book.Id"
+                                        class="link-secondary">
+                                                ดูรายละเอียด
+                                                <span>
+                                                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16"
+                                                fill="currentColor" class="bi bi-arrow-right" viewBox="0 0 16 16">
+                                                        <path fill-rule="evenodd"
+                                                    d="M1 8a.5.5 0 0 1 .5-.5h11.793l-3.147-3.146a.5.5 0 0 1 .708-.708l4 4a.5.5 0 0 1 0 .708l-4 4a.5.5 0 0 1-.708-.708L13.293 8.5H1.5A.5.5 0 0 1 1 8z" />
+                                                    </svg>
+                                                </span>
+                                            </a>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    }
+                }
+                else
+                {
+                    <div class="alert alert-info w-100 text-center">ยังไม่มีหนังสือใหม่ในขณะนี้</div>
+                }
+            </div>
+        </div>
+    </div>
+
+    <div class="container-fluid my-5">
+        <h5 class="my-3 mx-3">อีเวนต์</h5>
+        <hr class="hr" />
+        <div class="container-fluid mx-auto my-2 mx-4">
+            <div class="row">
+                @* Add .Promotions before .Where *@
+                @foreach (var item in Model.Promotions.Where(x => x.Category ==
+                HealingShelter.Models.PromotionCategory.Event))
+                {
+                    <div class="col-lg-3 col-sm-12 mx-1 mx-auto mb-3">
+                        <div class="container-fluid">
+                            <div class="row">
+                                <div class="col mb-sm-3">
+                                    <img src="@item.ImageUrl" style="width:150px; height:150px; object-fit: cover;">
+                                </div>
+                                <div class="col">
+                                    <div class="fw-bold text-truncate">@item.Title</div>
+                                    <div class="small">วันที่ @item.DateDisplay</div>
+                                    <br><br><br>
+                                    <div class="text-end">
+                                        <a asp-controller="Promotion" asp-action="Detail" asp-route-id="@item.Id"
+                                        class="link-secondary">
+                                            อ่านต่อ
+                                            <span>
+                                                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16"
+                                                fill="currentColor" class="bi bi-arrow-right" viewBox="0 0 16 16">
+                                                    <path fill-rule="evenodd"
+                                                    d="M1 8a.5.5 0 0 1 .5-.5h11.793l-3.147-3.146a.5.5 0 0 1 .708-.708l4 4a.5.5 0 0 1 0 .708l-4 4a.5.5 0 0 1-.708-.708L13.293 8.5H1.5A.5.5 0 0 1 1 8z" />
+                                                </svg>
+                                            </span>
+                                        </a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                }
+            </div>
+        </div>
+    </div>
+</body>

@@ -1,0 +1,108 @@
+﻿@model HealingShelter.Models.Edit
+
+<!DOCTYPE html>
+
+<head>
+    <link href='https://fonts.googleapis.com/css?family=Prompt' rel='stylesheet'>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap/dist/css/bootstrap.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr/dist/flatpickr.min.css">
+    <link rel="stylesheet" type="text/css" href="site.css">
+</head>
+
+<style>
+
+    .form-groups {
+        display: flex;
+        align-items: center;
+        margin-bottom: 0px; 
+    }
+
+    .form-groups label {
+        margin-right: 10px; 
+    }
+
+    .form-groups input {
+        flex: 1;
+        border: none;
+        background-color: transparent !important;
+        box-shadow: none;
+    }
+
+    .form-groups input::placeholder {
+        color: black;
+
+    }
+
+    .text-account-down {
+        margin-top: 40px !important;
+        margin-bottom: 5px !important;
+    }
+
+</style>
+
+<body>
+    <div class="container">
+        <h1 class="text-center text-account-down">บัญชีของฉัน </h1>
+        <br />
+        <br />
+        <div class="row">
+
+            <div class="col-sm-12 col-xl-3 mt-xl-5 mt-sm-2 text-center mb-xl-0 mb-4">
+
+                <div class="profile-picture align-items-center">
+                    <div class="picture-frame">
+                        <div class="profile-circle"></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-sm-12 col-xl-8">
+                <br />
+                <div class="info-text d-flex justify-content-between align-items-center">
+                    <h1>ข้อมูลส่วนตัว</h1>
+                    <a asp-controller="Account" asp-action="Edit" class="link-black fs-4">แก้ไขข้อมูลส่วนตัว</a>
+                </div>
+                <hr class="hrs" />
+                <br />
+                <div class="row">
+                    <div class="form-groups col-md">
+                        <label for="CustumerName">ชื่อ</label>
+                        <input asp-for="CustumerName" class="form-control" aria-label="ชื่อ" readonly placeholder="" />
+                    </div>
+
+                    <div class="form-groups col-xl-8 mt-xl-0 col-sm-12 mt-sm-4 mt-4">
+                        <label for="CustumerName">นามสกุล</label>
+                        <input asp-for="CustumerSuname" class="form-control" aria-label="นามสกุล" readonly placeholder="" />
+                    </div>
+                </div>
+                <br />
+
+                <div class="form-groups col-md">
+                    <label for="CustumerName">อีเมล</label>
+                    <input asp-for="Email" class="form-control" aria-label="อีเมล" readonly placeholder="" />
+                </div>
+                <br />
+
+                <div class="form-groups col-md">
+                    <label for="CustumerName">วัน/เดือน/ปีเกิด</label>
+                    <input id="birthdates" class="form-control" type="text" label="วัน" aria-label="วัน/เดือน/ปีเกิด" readonly placeholder="" />
+                </div>
+                <br />
+
+                <div class="form-groups col-md">
+                    <label for="CustumerName">เพศ</label>
+                    <input asp-for="Gender" class="form-control" aria-label="เพศ" readonly placeholder="" />
+                </div>
+                <br />
+
+                <div class="form-groups col-md">
+                    <label for="CustumerName">เบอร์โทรศัพท์</label>
+                    <input asp-for="Telephone" class="form-control" type="text" aria-label="เบอร์โทรศัพท์" readonly placeholder="" />
+                </div>
+
+            </div>
+        </div>
+    </div>
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap/dist/js/bootstrap.min.js"></script>
+</body>

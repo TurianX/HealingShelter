@@ -1,0 +1,360 @@
+﻿@model IEnumerable<HealingShelter.Models.Book>
+@{
+    ViewData["Title"] = "Home Page";
+}
+
+<body>
+
+    <div class="container mx-auto mt-3 mb-5">
+        <div id="carouselExampleIndicatorsBanner" class="Banner carousel slide">
+            <div class="Banner carousel-inner">
+                <div class="Banner carousel-item active">
+                    <img src="https://i.pinimg.com/564x/fa/58/fd/fa58fd188dd7b50c155246339ac292cc.jpg"
+                        class="w-100 h-100">
+                </div>
+                <div class="Banner carousel-item ">
+                    <img src="https://i.pinimg.com/564x/0d/82/8d/0d828db495eee56fa6fc160d28edb486.jpg"
+                        class="w-100 h-100">
+                </div>
+                <button class="Banner carousel-control-prev" type="button"
+                    data-bs-target="#carouselExampleIndicatorsBanner" data-bs-slide="prev">
+                    <span class="Banner carousel-control-prev-icon" aria-hidden="true"></span>
+                    <span class="visually-hidden">Previous</span>
+                </button>
+                <button class="Banner carousel-control-next" type="button"
+                    data-bs-target="#carouselExampleIndicatorsBanner" data-bs-slide="next">
+                    <span class="Banner carousel-control-next-icon" aria-hidden="true"></span>
+                    <span class="visually-hidden">Next</span>
+                </button>
+            </div>
+        </div>
+    </div>
+    <div class="container-fluid text-center mb-5 mx-auto " style="width: 450px;">
+        <div class="input-group">
+            <input type="search" class="form-control shadow mb-5 bg-body-tertiary" style="border-radius: 50px 0 0 50px;"
+                placeholder="Search..." aria-label="Search..." aria-describedby="search-addon">
+            <button type="button" class="btn btn-outline-dark shadow mb-5 bg-body-tertiary"
+                style="border-radius: 0 50px 50px 0; width: 45px">
+                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-search"
+                    viewBox="0 0 16 16">
+                    <path
+                        d="M11.742 10.344a6.5 6.5 0 1 0-1.397 1.398h-.001c.03.04.062.078.098.115l3.85 3.85a1 1 0 0 0 1.415-1.414l-3.85-3.85a1.007 1.007 0 0 0-.115-.1zM12 6.5a5.5 5.5 0 1 1-11 0 5.5 5.5 0 0 1 11 0z" />
+                </svg>
+            </button>
+        </div>
+    </div>
+    <div class="container-fluid text-center my-5">
+        <div class="row">
+
+            <div class="col-lg-12 col-xl-8 text-start">
+                <h5 class="my-3 mx-3">ลดแรงแซงทางโค้ง</h5>
+                <hr class="hr" />
+                <div class="text-end my-2">
+                    <a href="#" class="link-secondary">
+                        อ่านต่อ
+                        <span>
+                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor"
+                                class="bi bi-arrow-right" viewBox="0 0 16 16">
+                                <path fill-rule="evenodd"
+                                    d="M1 8a.5.5 0 0 1 .5-.5h11.793l-3.147-3.146a.5.5 0 0 1 .708-.708l4 4a.5.5 0 0 1 0 .708l-4 4a.5.5 0 0 1-.708-.708L13.293 8.5H1.5A.5.5 0 0 1 1 8z" />
+                            </svg>
+                        </span>
+                    </a>
+                </div>
+
+                @* --- DYNAMIC BOOK GRID START --- *@
+                <div class="row">
+                    @foreach (var item in Model)
+                    {
+                        <div class="col-md-6 col-lg-4 mb-4 d-flex justify-content-center">
+                            <div class="card px-1 py-1 mx-auto shadow p-3 bg-white justify-content-center"
+                            style="width: 15rem;">
+                                <a asp-controller="Main" asp-action="BookDetail" asp-route-id="@item.Id" class="mx-auto">
+                                    <img src="@item.CoverImageUrl" class="card-img-top mt-3"
+                                    style="width: 190px; height: 260px; object-fit: cover;">
+                                </a>
+                                <div class="card-body">
+                                    <div class="row">
+                                        <div class="col text-truncate">
+                                            <a asp-controller="Main" asp-action="BookDetail" asp-route-id="@item.Id"
+                                            class="card-title text-start text-decoration-none text-dark">
+                                                @item.Title
+                                            </a>
+                                        </div>
+                                        <div class="col-4 text-end">
+                                            <span class="text-end text-warning">
+                                                4.9
+                                                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16"
+                                                fill="#ffc107" class="bi bi-star-fill" viewBox="0 0 16 16">
+                                                    <path
+                                                    d="M3.612 15.443c-.386.198-.824-.149-.746-.592l.83-4.73L.173 6.765c-.329-.314-.158-.888.283-.95l4.898-.696L7.538.792c.197-.39.73-.39.927 0l2.184 4.327 4.898.696c.441.062.612.636.282.95l-3.522 3.356.83 4.73c.078.443-.36.79-.746.592L8 13.187l-4.389 2.256z" />
+                                                </svg>
+                                            </span>
+                                        </div>
+                                    </div>
+                                    <div class="row">
+                                        <div class="col-xl-auto text-decoration-line-through text-danger">
+                                            @item.OriginalPrice.ToString("N0").-
+                                        </div>
+                                        <div class="col">
+                                            @item.SalePrice.ToString("N0").-
+                                        </div>
+                                        <div class="col text-end">
+                                            <svg xmlns="http://www.w3.org/2000/svg" width="19" height="19" fill="#1C5739"
+                                            class="bi bi-plus-circle-fill" viewBox="0 0 16 16">
+                                                <path
+                                                d="M16 8A8 8 0 1 1 0 8a8 8 0 0 1 16 0zM8.5 4.5a.5.5 0 0 0-1 0v3h-3a.5.5 0 0 0 0 1h3v3a.5.5 0 0 0 1 0v-3h3a.5.5 0 0 0 0-1h-3v-3z" />
+                                            </svg>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    }
+                </div>
+                @* --- DYNAMIC BOOK GRID END --- *@
+            </div>
+            <div class="col-lg-12 col-xl-4 text-start">
+                <h5 class="my-3 mx-3">หนังสือขายดี 10 อันดับ</h5>
+                <hr class="hr" />
+
+                @* --- DYNAMIC TOP 10 START --- *@
+                @foreach (var item in Model.Take(10))
+                {
+                    <div class="card w-100 p-4 bg-white outline-secondary rounded shadow p-3 mb-3"
+                    style="flex-direction: row; position: relative">
+                        <div class="" style="position: absolute; top: 15px; left: 12px;">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" fill="currentColor"
+                            class="bi bi-award-fill" viewBox="0 0 16 16">
+                                <path
+                                d="m8 0 1.669.864 1.858.282.842 1.68 1.337 1.32L13.4 6l.306 1.854-1.337 1.32-.842 1.68-1.858.282L8 12l-1.669-.864-1.858-.282-.842-1.68-1.337-1.32L2.6 6l-.306-1.854 1.337-1.32.842-1.68L6.331.864 8 0z" />
+                                <path d="M4 11.794V16l4-1 4 1v-4.206l-2.018.306L8 13.126 6.018 12.1 4 11.794z" />
+                            </svg>
+                        </div>
+                        <a asp-controller="Main" asp-action="BookDetail" asp-route-id="@item.Id">
+                            <img src="@item.CoverImageUrl" class="card-img-top" alt="..."
+                            style="width: 140px; height: 180px; object-fit: cover;">
+                        </a>
+                        <div class="card-body ms-2">
+                            <a asp-controller="Main" asp-action="BookDetail" asp-route-id="@item.Id"
+                            class="text-decoration-none link-dark">
+                                @* CHANGE: Changed <h5> to <h6> and added 'fs-6' for smaller text *@
+                                <h6 class="card-title text-truncate fs-6">@item.Title</h6>
+                            </a>
+                            <p class="card-text small text-muted">@item.Author</p> @* Added 'small' for author too *@
+                            <br>
+                            <br>
+                            <p class="card-text sticky-bottom" style="position: absolute; bottom: 25px;">
+                                @item.SalePrice.ToString("N0").-</p>
+                        </div>
+                    </div>
+                }
+                @* --- DYNAMIC TOP 10 END --- *@
+
+                <div class="text-end my-2">
+                    <a href="#" class="link-secondary">
+                        ดูเพิ่มเติม
+                        <span>
+                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor"
+                                class="bi bi-arrow-right" viewBox="0 0 16 16">
+                                <path fill-rule="evenodd"
+                                    d="M1 8a.5.5 0 0 1 .5-.5h11.793l-3.147-3.146a.5.5 0 0 1 .708-.708l4 4a.5.5 0 0 1 0 .708l-4 4a.5.5 0 0 1-.708-.708L13.293 8.5H1.5A.5.5 0 0 1 1 8z" />
+                            </svg>
+                        </span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="container-fluid justify-content-center my-4">
+        <h5 class="my-3 mx-3">แนะนำโดยคนดัง</h5>
+        <hr class="hr" />
+        <div class="container-fluid my-4">
+            <div id="carouselExampleRecommand" class="carousel carousel-dark slide d-none d-lg-block">
+                <div class="carousel-inner">
+                    <div class="carousel-item active">
+                        <div class="card-wrapper d-flex">
+                            <div class="card mx-6 mx-auto shadow p-3 mb-5" style="width: 39rem;">
+                                <a href="#" class=" text-decoration-none">
+                                    <img src="~/img/Recommand1.png" class="card-img-top"
+                                        style="width: 100%; height: 300px;" />
+                                    <div class="card-body my-auto">
+                                        <p class="card-title link-dark">#นัมจุนอ่าน</p>
+                                    </div>
+                                </a>
+                            </div>
+                            <div class="card mx-6 mx-auto shadow p-3 mb-5" style="width: 39rem;">
+                                <a href="#" class=" text-decoration-none">
+                                    <img src="~/img/Recommand2.png" class="card-img-top"
+                                        style="width: 100%; height: 300px;" />
+                                    <div class="card-body my-auto">
+                                        <p class="card-title link-dark">#นัมจุนอ่าน</p>
+                                    </div>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <button class="carousel-control-prev"
+                    style="background-color: #e1e1e1; width: 5vh; height: 5vh; border-radius: 50%; top: 50%; transform: translateY(-50%);"
+                    type="button" data-bs-target="#carouselExampleRecommand" data-bs-slide="prev">
+                    <span class="carousel-control-prev-icon" style="width: 1.5rem; height: 1.5rem;"
+                        aria-hidden="true"></span>
+                    <span class="visually-hidden">Previous</span>
+                </button>
+                <button class="carousel-control-next"
+                    style="background-color: #e1e1e1; width: 5vh; height: 5vh; border-radius: 50%; top: 50%; transform: translateY(-50%);"
+                    type="button" data-bs-target="#carouselExampleRecommand" data-bs-slide="next">
+                    <span class="carousel-control-next-icon" style="width: 1.5rem; height: 1.5rem;"
+                        aria-hidden="true"></span>
+                    <span class="visually-hidden">Next</span>
+                </button>
+            </div>
+            <div id="carouselExampleRecommandControlSmallScreen" class="carousel slide carousel-dark slide d-lg-none">
+            </div>
+        </div>
+    </div>
+    <div class="container-fluid justify-content-center">
+        <h5 class="my-3 mx-3">รวมลิสต์หนังสือฮีลใจน่าอ่าน</h5>
+        <hr class="hr" />
+        <div class="container-fluid my-4">
+
+            <div id="carouselExamplePL" class="carousel carousel-dark slide d-none d-md-block">
+                <div class="carousel-inner">
+                    <div class="carousel-item active">
+                        <div class="card-wrapper d-flex">
+
+                            @* --- TEMPORARY: Showing First 4 Books to keep layout alive --- *@
+                            @foreach (var item in Model.Take(4))
+                            {
+                                <div class="card px-1 py-1 shadow p-3 mb-5 bg-white mx-auto" style="width: 15rem;">
+                                    <a asp-controller="Main" asp-action="BookDetail" asp-route-id="@item.Id"
+                                    class="mx-auto">
+                                        <img src="@item.CoverImageUrl" class="card-img-top mx-auto mt-3"
+                                        style="width: 190px; height: 260px; object-fit: cover;">
+                                    </a>
+                                    <div class="card-body">
+                                        <div class="row">
+                                            <div class="col text-truncate">
+                                                <a asp-controller="Main" asp-action="BookDetail" asp-route-id="@item.Id"
+                                                class="card-title text-start text-decoration-none text-dark">@item.Title</a>
+                                            </div>
+                                            <div class="col text-end">
+                                                <span class="text-end text-warning">
+                                                    4.9
+                                                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16"
+                                                    fill="#ffc107" class="bi bi-star-fill" viewBox="0 0 16 16">
+                                                        <path
+                                                        d="M3.612 15.443c-.386.198-.824-.149-.746-.592l.83-4.73L.173 6.765c-.329-.314-.158-.888.283-.95l4.898-.696L7.538.792c.197-.39.73-.39.927 0l2.184 4.327 4.898.696c.441.062.612.636.282.95l-3.522 3.356.83 4.73c.078.443-.36.79-.746.592L8 13.187l-4.389 2.256z" />
+                                                    </svg>
+                                                </span>
+                                            </div>
+                                        </div>
+                                        <div class="row">
+                                            <div class="col-xl-auto text-decoration-line-through text-danger">
+                                                @item.OriginalPrice.ToString("N0")</div>
+                                            <div class="col">@item.SalePrice.ToString("N0").-</div>
+                                            <div class="col text-end">
+                                                <svg xmlns="http://www.w3.org/2000/svg" width="19" height="19"
+                                                fill="#1C5739" class="bi bi-plus-circle-fill" viewBox="0 0 16 16">
+                                                    <path
+                                                    d="M16 8A8 8 0 1 1 0 8a8 8 0 0 1 16 0zM8.5 4.5a.5.5 0 0 0-1 0v3h-3a.5.5 0 0 0 0 1h3v3a.5.5 0 0 0 1 0v-3h3a.5.5 0 0 0 0-1h-3v-3z" />
+                                                </svg>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            }
+                            @* --- END TEMPORARY --- *@
+
+                        </div>
+                    </div>
+                </div>
+                <button class="carousel-control-prev"
+                    style="background-color: #e1e1e1; width: 5vh; height: 5vh; border-radius: 50%; top: 50%; transform: translateY(-50%);"
+                    type="button" data-bs-target="#carouselExamplePL" data-bs-slide="prev">
+                    <span class="carousel-control-prev-icon" style="width: 1.5rem; height: 1.5rem;"
+                        aria-hidden="true"></span>
+                    <span class="visually-hidden">Previous</span>
+                </button>
+                <button class="carousel-control-next"
+                    style="background-color: #e1e1e1; width: 5vh; height: 5vh; border-radius: 50%; top: 50%; transform: translateY(-50%);"
+                    type="button" data-bs-target="#carouselExamplePL" data-bs-slide="next">
+                    <span class="carousel-control-next-icon" style="width: 1.5rem; height: 1.5rem;"
+                        aria-hidden="true"></span>
+                    <span class="visually-hidden">Next</span>
+                </button>
+            </div>
+            <div id="carouselExamplePLControlSmallScreen" class="carousel slide carousel-dark slide d-md-none ">
+            </div>
+        </div>
+    </div>
+    <div class="container-fluid justify-content-center my-4">
+        <h5 class="my-3 mx-3">รีวิวหนังสือน่าอ่าน</h5>
+        <hr class="hr" />
+        <div class="container-fluid my-4">
+            <div id="carouselExampleReview" class="carousel carousel-dark slide d-none d-lg-block">
+                <div class="carousel-inner">
+                    <div class="carousel-item active">
+                        <div class="card-wrapper d-flex">
+                            <div class="card mx-6 mx-auto shadow p-3 mb-5"
+                                style=" width: 40rem; background-color:#ECECEC;">
+                                <div class="container m-4 mx-auto">
+                                    <div class="row justify-content-center">
+                                        <div class="col-4 col-lg-6">
+                                            <a href="#">
+                                                <img src="#" class="card-img" style="width: 190px; height: 260px;">
+                                            </a>
+                                        </div>
+                                        <div class="col-8 col-lg-4 m-auto p-1">
+                                            <div class="text-start">ชื่อหนังสือ</div>
+                                            <div class="p-4 text-center">
+                                                “หนังสือสอนทำอาหารเล่มนี้ดีมาก อ่านแล้วอยากถือมีดไปเซเว่นเลย”
+                                            </div>
+                                            <div class="text-end">นายนัว ครัวพัง</div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="card mx-6 mx-auto shadow p-3 mb-5"
+                                style=" width: 40rem; background-color:#ECECEC;">
+                                <div class="container m-4 mx-auto">
+                                    <div class="row justify-content-center">
+                                        <div class="col-4 col-lg-6">
+                                            <a href="#">
+                                                <img src="#" class="card-img" style="width: 190px; height: 260px;">
+                                            </a>
+                                        </div>
+                                        <div class="col-8 col-lg-4 m-auto p-1">
+                                            <div class="text-start">ชื่อหนังสือ</div>
+                                            <div class="p-4 text-center">
+                                                “หนังสือสอนทำอาหารเล่มนี้ดีมาก อ่านแล้วอยากถือมีดไปเซเว่นเลย”
+                                            </div>
+                                            <div class="text-end">นายนัว ครัวพัง</div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <button class="carousel-control-prev"
+                    style="background-color: #e1e1e1; width: 5vh; height: 5vh; border-radius: 50%; top: 50%; transform: translateY(-50%);"
+                    type="button" data-bs-target="#carouselExampleReview" data-bs-slide="prev">
+                    <span class="carousel-control-prev-icon" style="width: 1.5rem; height: 1.5rem;"
+                        aria-hidden="true"></span>
+                    <span class="visually-hidden">Previous</span>
+                </button>
+                <button class="carousel-control-next"
+                    style="background-color: #e1e1e1; width: 5vh; height: 5vh; border-radius: 50%; top: 50%; transform: translateY(-50%);"
+                    type="button" data-bs-target="#carouselExampleReview" data-bs-slide="next">
+                    <span class="carousel-control-next-icon" style="width: 1.5rem; height: 1.5rem;"
+                        aria-hidden="true"></span>
+                    <span class="visually-hidden">Next</span>
+                </button>
+            </div>
+            <div id="carouselExampleReviewControlSmallScreen" class="carousel slide carousel-dark slide d-lg-none">
+            </div>
+        </div>
+    </div>
+</body>

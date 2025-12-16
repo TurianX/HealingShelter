@@ -1,0 +1,35 @@
+﻿@model HealingShelter.Models.Payment
+
+@{
+    ViewData["Title"] = "Add Payment";
+}
+
+<h1>Add Payment</h1>
+
+<form asp-action="AddPayment" method="post">
+    <div class="form-group">
+        <label for="PaymentType">Bank Name:</label>
+        <input type="text" class="form-control" id="PaymentType" name="PaymentType" value="@Model?.PaymentType" />
+        <span asp-validation-for="PaymentType" class="text-danger"></span>
+    </div>
+
+    <div class="form-group">
+        <label for="HolderName">Holder Name:</label>
+        <input type="text" class="form-control" id="HolderName" name="HolderName" value="@Model?.HolderName" />
+        <span asp-validation-for="HolderName" class="text-danger"></span>
+    </div>
+
+    <div class="form-group">
+        <label for="PaymentNumber">Payment Number:</label>
+        <input type="text" class="form-control" id="PaymentNumber" name="PaymentNumber" value="@Model?.PaymentNumber" />
+        <span asp-validation-for="PaymentNumber" class="text-danger"></span>
+    </div>
+
+    <div class="form-group">
+        <label for="PhoneNumber">Phone Number:</label>
+        <input type="tel" class="form-control" id="PhoneNumber" name="PhoneNumber" value="@Model?.PhoneNumber" />
+        <span asp-validation-for="PhoneNumber" class="text-danger"></span>
+    </div>
+
+    <button type="submit" class="btn btn-primary">Save</button>
+</form>

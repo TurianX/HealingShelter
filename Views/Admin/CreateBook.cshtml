@@ -1,0 +1,63 @@
+@model HealingShelter.Models.Book
+@{
+    ViewData["Title"] = "เพิ่มหนังสือใหม่"; 
+}
+
+<div class="container my-5" style="max-width: 800px;">
+    <div class="card shadow p-4">
+        <h3 class="mb-4">เพิ่มหนังสือใหม่</h3>
+        <form asp-action="CreateBook" method="post">
+            <div class="row">
+                <div class="col-md-6 mb-3">
+                    <label asp-for="Title" class="form-label"></label>
+                    <input asp-for="Title" class="form-control" />
+                    <span asp-validation-for="Title" class="text-danger"></span>
+                </div>
+                <div class="col-md-6 mb-3">
+                    <label asp-for="Author" class="form-label"></label>
+                    <input asp-for="Author" class="form-control" />
+                    <span asp-validation-for="Author" class="text-danger"></span>
+                </div>
+            </div>
+
+            <div class="row">
+                <div class="col-md-6 mb-3">
+                    <label asp-for="Publisher" class="form-label"></label>
+                    <input asp-for="Publisher" class="form-control" />
+                </div>
+                <div class="col-md-6 mb-3">
+                    <label asp-for="Category" class="form-label"></label>
+                    <select asp-for="Category" class="form-select">
+                        <option value="">-- เลือกหมวดหมู่ --</option>
+                        <option value="นิยาย">นิยาย</option>
+                        <option value="วรรณกรรม">วรรณกรรม</option>
+                        <option value="พัฒนาตัวเอง">พัฒนาตัวเอง</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="Description" class="form-label"></label>
+                <textarea asp-for="Description" class="form-control" rows="5"></textarea>
+            </div>
+
+            <div class="row">
+                <div class="col-md-4 mb-3">
+                    <label asp-for="OriginalPrice" class="form-label"></label>
+                    <input asp-for="OriginalPrice" class="form-control" type="number" step="0.01" />
+                </div>
+                <div class="col-md-4 mb-3">
+                    <label asp-for="SalePrice" class="form-label"></label>
+                    <input asp-for="SalePrice" class="form-control" type="number" step="0.01" />
+                </div>
+                <div class="col-md-4 mb-3">
+                    <label asp-for="CoverImageUrl" class="form-label"></label>
+                    <input asp-for="CoverImageUrl" class="form-control" placeholder="https://..." />
+                </div>
+            </div>
+
+            <button type="submit" class="btn btn-success w-100 rounded-pill mt-3">บันทึกข้อมูล</button>
+            <a asp-action="BookManagement" class="btn btn-link w-100 mt-2">ยกเลิก</a>
+        </form>
+    </div>
+</div>

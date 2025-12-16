@@ -1,0 +1,43 @@
+@model HealingShelter.Models.Promotion
+@{ ViewData["Title"] = "Create Event/Promotion"; }
+
+<div class="container my-5" style="max-width: 800px;">
+    <div class="card shadow p-4">
+        <h3 class="mb-4">เพิ่มกิจกรรมหรือโปรโมชั่น</h3>
+        <form asp-action="CreatePromotion" method="post">
+            
+            <div class="row">
+                <div class="col-md-6 mb-3">
+                    <label class="form-label">ประเภท (Category)</label>
+                    <select asp-for="Category" class="form-select" asp-items="Html.GetEnumSelectList<HealingShelter.Models.PromotionCategory>()"></select>
+                </div>
+                <div class="col-md-6 mb-3">
+                    <label class="form-label">วันที่ (Date)</label>
+                    <input asp-for="EventDate" class="form-control" type="date" />
+                    <span asp-validation-for="EventDate" class="text-danger"></span>
+                </div>
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label">หัวข้อ (Title)</label>
+                <input asp-for="Title" class="form-control" placeholder="เช่น มหกรรมหนังสือ..." />
+                <span asp-validation-for="Title" class="text-danger"></span>
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label">ลิงก์รูปภาพ (Image URL)</label>
+                <input asp-for="ImageUrl" class="form-control" placeholder="https://..." />
+                <span asp-validation-for="ImageUrl" class="text-danger"></span>
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label">รายละเอียด (Description)</label>
+                <textarea asp-for="Description" class="form-control" rows="8" placeholder="ใส่รายละเอียดที่นี่..."></textarea>
+                <span asp-validation-for="Description" class="text-danger"></span>
+            </div>
+
+            <button type="submit" class="btn btn-success w-100 rounded-pill mt-3">บันทึก</button>
+            <a asp-action="PromotionManagement" class="btn btn-link w-100 mt-2">ยกเลิก</a>
+        </form>
+    </div>
+</div>

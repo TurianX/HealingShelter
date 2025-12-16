@@ -1,0 +1,45 @@
+@model IEnumerable<HealingShelter.Models.Book>
+@{ ViewData["Title"] = "จัดการหนังสือ"; }
+
+<div class="container my-5">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <h2>จัดการหนังสือ (Book Management)</h2>
+        <a asp-action="CreateBook" class="btn btn-success rounded-pill px-4">+ เพิ่มหนังสือใหม่</a>
+    </div>
+    
+    @if (TempData["SuccessMessage"] != null)
+    {
+        <div class="alert alert-success">@TempData["SuccessMessage"]</div>
+    }
+
+    <table class="table table-hover shadow-sm bg-white rounded">
+        <thead class="table-dark">
+            <tr>
+                <th>รูปปก</th>
+                <th>ชื่อหนังสือ</th>
+                <th>ราคาขาย</th>
+                <th>หมวดหมู่</th>
+                <th>จัดการ</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var item in Model)
+            {
+                <tr>
+                    <td><img src="@item.CoverImageUrl" style="width: 50px; height: 70px; object-fit: cover;" /></td>
+                    <td>
+                        <strong>@item.Title</strong><br/>
+                        <small class="text-muted">@item.Author</small>
+                    </td>
+                    <td>@item.SalePrice.ToString("N2")</td>
+                    <td>@item.Category</td>
+                    <td>
+                        <a asp-controller="Main" asp-action="BookDetail" asp-route-id="@item.Id" class="btn btn-sm btn-outline-primary" target="_blank">ดู</a>
+                        <a asp-action="EditBook" asp-route-id="@item.Id" class="btn btn-sm btn-outline-info">แก้ไข</a>
+                        <a asp-action="DeleteBook" asp-route-id="@item.Id" class="btn btn-sm btn-outline-danger" onclick="return confirm('ยืนยันการลบ?');">ลบ</a>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>

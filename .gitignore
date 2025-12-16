@@ -1,0 +1,23 @@
+#-------------------------------------------------------------------------
+# Visual Studio & .NET Build Output
+#-------------------------------------------------------------------------
+[Bb]in/             # Compiled binaries
+[Oo]bj/             # Object files
+.vs/                # Visual Studio solution settings
+*.user              # Solution user options
+*.suo               # Solution user options
+*.pdb               # Debugging symbols
+
+# Packages and Dependencies
+**/packages/*
+
+# Logs and databases
+*.log
+*.sqlite            # Database file (if using SQLite)
+
+# Deployment and secrets
+publish/
+secrets.json        # User secrets, MUST NOT be committed
+
+# Visual Studio Code specific
+.vscode/

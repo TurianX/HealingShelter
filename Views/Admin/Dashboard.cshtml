@@ -1,0 +1,69 @@
+@* Views/Admin/Dashboard.cshtml *@
+@{
+    ViewData["Title"] = "Admin Dashboard";
+}
+
+<style>
+    /* Custom Green Color */
+    .btn-primary-green {
+        background-color: #1C5739;
+        border-color: #1C5739;
+        color: white;
+    }
+    .btn-primary-green:hover {
+        background-color: #14402a;
+        border-color: #14402a;
+    }
+</style>
+
+<div class="container my-5">
+    <h2><span style="color: #1C5739;">Admin Dashboard</span></h2>
+    <hr />
+
+    <div class="alert alert-success mt-4" role="alert">
+        <h4 class="alert-heading">Welcome, @User.Identity.Name!</h4>
+        <p>You have successfully authenticated as an Administrator and can now manage the website content.</p>
+        <hr>
+        <p class="mb-0">Please select an action below to begin managing data.</p>
+    </div>
+
+    <div class="row g-4 mt-4">
+        
+        @* Action 1: Book Management (The next step) *@
+        <div class="col-md-4">
+            <div class="card shadow-sm h-100">
+                <div class="card-body">
+                    <h5 class="card-title">📚 Book Management</h5>
+                    <p class="card-text">Add new books, edit details, update stock, and manage pricing.</p>
+                    <a asp-controller="Admin" asp-action="BookManagement" class="btn btn-sm btn-primary-green">
+                        Manage Books
+                    </a>
+                </div>
+            </div>
+        </div>
+        
+        @* Action 2: Promotion Management (Placeholder for future) *@
+        <div class="col-md-4">
+            <div class="card shadow-sm h-100">
+                <div class="card-body">
+                    <h5 class="card-title">📢 Promotion Management</h5>
+                    <p class="card-text">Create, schedule, and remove special deals and flash sales.</p>
+                    <a asp-controller="Admin" asp-action="PromotionManagement" class="btn btn-sm btn-primary-green">
+                        Manage Promotions
+                    </a>
+                </div>
+            </div>
+        </div>
+        
+        @* Action 3: User Accounts (Placeholder for future) *@
+        <div class="col-md-4">
+            <div class="card shadow-sm h-100">
+                <div class="card-body">
+                    <h5 class="card-title">👤 User Accounts</h5>
+                    <p class="card-text">Review and manage registered users and their roles.</p>
+                    <a href="#" class="btn btn-sm btn-outline-secondary disabled">View Users (Coming Soon)</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

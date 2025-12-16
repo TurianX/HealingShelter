@@ -1,0 +1,203 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - HealingShelter</title>
+    <link href='https://fonts.googleapis.com/css?family=Prompt' rel='stylesheet'>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap/dist/css/bootstrap.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr/dist/flatpickr.min.css">
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/HealingShelter.styles.css" asp-append-version="true" />
+    <link rel="stylesheet" type="text/css" href="site.css">
+</head>
+
+<body>
+
+    <header>
+        <nav class="navbar navbar-expand-sm navbar-toggleable-sm navbar-light mb-3">
+            <div class="container-fluid">
+                <a class="navbar-brand" asp-area="" asp-controller="Main" asp-action="Main">
+                    <img src="~/HSLogo.png" alt="Logo" width="25" height="34" class="d-inline-block">
+                    Shelter
+                </a>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target=".navbar-collapse"
+                    aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+
+                <div class="navbar-collapse collapse d-sm-inline-flex justify-content-between">
+                    <ul class="navbar-nav flex-grow-1 justify-content-center">
+                        @* ... existing nav items ... *@
+                        <li class="nav-item">
+                            <a class="nav-link" asp-area="" asp-controller="Main" asp-action="Main">หน้าแรก</a>
+                        </li>
+
+                        <li class="nav-item dropdown">
+                            <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown"
+                                aria-expanded="false">
+                                หมวดหมู่
+                            </a>
+                            <ul class="dropdown-menu">
+                                @if (ViewBag.Categories != null)
+                                {
+                                    foreach (var cat in ViewBag.Categories)
+                                    {
+                                        <li>
+                                            @* This link sends the category name to CategoryController *@
+                                            <a class="dropdown-item" asp-controller="Category" asp-action="Index"
+                                        asp-route-category="@cat">
+                                                @cat
+                                            </a>
+                                        </li>
+                                    }
+                                }
+                                else
+                                {
+                                    <li><span class="dropdown-item text-muted">Loading...</span></li>
+                                }
+                            </ul>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" asp-area="" asp-controller="Promotion"
+                                asp-action="Promotion">ข่าวสาร</a>
+                        </li>
+                    </ul>
+
+                    <a class="navbar-brand d-flex" asp-area="" asp-controller="Basket" asp-action="Basket">
+                        <img src="~/Cart.png" alt="Cart" width="30" height="30" class="d-inline-block">
+                    </a>
+
+                    @if (User.Identity.IsAuthenticated)
+                    {
+                        <div class="dropdown">
+                            <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown"
+                            aria-expanded="false">
+                                สวัสดี, @User.Identity.Name
+                            </a>
+                            <ul class="dropdown-menu dropdown-menu-end">
+
+                                @* --- NEW LOGIC: SHOW PROFILE ONLY IF NOT ADMIN --- *@
+                                @if (!User.IsInRole("Admin"))
+                                {
+                                    <li>
+                                        <a class="dropdown-item" asp-area="" asp-controller="Account" asp-action="Account">
+                                            Profile
+                                        </a>
+                                    </li>
+                                }
+                                @* --- END NEW LOGIC --- *@
+
+                                @* ADMIN DASHBOARD MENU ITEM (Stays visible for Admin) *@
+                                @if (User.IsInRole("Admin"))
+                                {
+                                    <li>
+                                        <a class="dropdown-item" asp-area="" asp-controller="Admin" asp-action="Dashboard">
+                                            Admin Dashboard
+                                        </a>
+                                    </li>
+                                    <li>
+                                        <hr class="dropdown-divider">
+                                    </li>
+                                }
+
+                                @* LOGOUT LINK (Always visible when authenticated) *@
+                                <li>
+                                    <a class="dropdown-item text-danger" asp-controller="Account" asp-action="Logout">
+                                        Logout
+                                    </a>
+                                </li>
+                            </ul>
+                        </div>
+                    }
+                    else
+                    {
+                        @* --- MODIFIED: LOGGED OUT VIEW (Only shows Login) --- *@
+                        <div class="dropdown">
+                            <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown"
+                            aria-expanded="false">
+                                <img src="~/Profile.png" alt="Profile" width="30" height="30" class="d-inline-block">
+                            </a>
+                            <ul class="dropdown-menu dropdown-menu-end">
+                                <li>
+                                    <a class="dropdown-item" href="javascript:void(0);" id="open-login-popup-btn">Login</a>
+                                </li>
+                                @* Removed Profile (Inactive) and Logout (Inactive) links *@
+                            </ul>
+                        </div>
+                        @* --- END MODIFIED --- *@
+                    }
+                    @* --- END DYNAMIC PROFILE DROPDOWN --- *@
+                </div>
+
+            </div>
+        </nav>
+    </header>
+
+    <div class="container">
+        <main role="main" class="pb-3">
+            @RenderBody()
+
+            @* FIX 1: Ensure _Login gets a LoginViewModel *@
+            @await Html.PartialAsync("_Login", new HealingShelter.Models.LoginViewModel())
+
+            @* FIX 2: Ensure _Register gets a Register model *@
+            @await Html.PartialAsync("_Register", new HealingShelter.Models.Register())
+
+        </main>
+        <main role="main" class="pb-3">
+
+            @* --- SUCCESS/ERROR MESSAGE DISPLAY --- *@
+            @if (TempData["LoginSuccess"] != null)
+            {
+                <div class="container mt-3">
+                    <div class="alert alert-success alert-dismissible fade show" role="alert">
+                        <strong>@TempData["LoginSuccess"]</strong>
+                        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                    </div>
+                </div>
+            }
+            @if (TempData["LogoutSuccess"] != null)
+            {
+                <div class="container mt-3">
+                    <div class="alert alert-info alert-dismissible fade show" role="alert">
+                        <strong>@TempData["LogoutSuccess"]</strong>
+                        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                    </div>
+                </div>
+            }
+            @* --- END MESSAGE DISPLAY --- *@
+
+            @RenderBody()
+            @* ... rest of the main content ... *@
+    </div>
+
+    <footer class="border-top footer text-muted">
+        <div class="container">
+            &copy; 2566 - Healing Shelter - <a asp-area="" asp-controller="Home" asp-action="Privacy">Privacy</a>
+        </div>
+    </footer>
+
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="~/js/site.js" asp-append-version="true"></script>
+    <script>
+        document.getElementById("open-login-popup-btn").addEventListener("click", function () {
+            document.getElementById("login-popup").style.display = "block";
+        });
+
+        document.getElementById("close-popup-btn").addEventListener("click", function () {
+            document.getElementById("login-popup").style.display = "none";
+        });
+
+    </script>
+
+    @await RenderSectionAsync("Scripts", required: false)
+
+</body>
+
+</html>
